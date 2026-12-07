@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serial Plotter — live serial data plots in your browser</title>
+<meta name="description" content="Plot live serial data in the browser with the Web Serial API. No install, no Arduino IDE needed.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Serial Plotter</h1>
+  <p class="tagline">Live serial data plots, right in your browser — no install, no Arduino IDE.</p>
+</header>
+<main>
+  <section class="controls" aria-label="Connection controls">
+    <label>Baud rate
+      <select id="baud">
+        <option>9600</option>
+        <option>19200</option>
+        <option>38400</option>
+        <option>57600</option>
+        <option selected>115200</option>
+        <option>230400</option>
+        <option>460800</option>
+        <option>921600</option>
+      </select>
+    </label>
+    <button id="connectBtn" class="primary">Connect serial device</button>
+    <button id="simBtn">Start simulator</button>
+    <button id="pauseBtn">Pause</button>
+    <button id="clearBtn">Clear</button>
+    <button id="exportBtn">Export CSV</button>
+    <span id="status" class="status">Not connected</span>
+  </section>
+
+  <section class="chart-wrap">
+    <canvas id="chart" aria-label="Live data chart"></canvas>
+    <div id="legend" class="legend" aria-label="Channels"></div>
+    <p id="stats" class="stats">—</p>
+  </section>
+
+  <section>
+    <h2>Raw serial log</h2>
+    <pre id="log" class="log" aria-live="polite"></pre>
+    <p id="demoNote" class="note" hidden>Simulator is generating <code>temp,hum,v</code> samples — connect a real device to plot your own data.</p>
+  </section>
+
+  <section>
+    <h2>Data format</h2>
+    <p>Send one sample per line from your microcontroller. Any of these formats works:</p>
+    <pre class="code">1.23, 4.56            # plain numbers → ch1, ch2
+temp:21.5,hum:63      # named channels
+42                    # single value
+t=123,v=5.1           # equals also works</pre>
+    <p>Arduino example:</p>
+    <pre class="code">void loop() {
+  Serial.print("temp:"); Serial.print(readTemp());
+  Serial.print(",hum:"); Serial.println(readHumidity());
+  delay(100);
+}</pre>
+    <p class="note">Web Serial requires Chrome or Edge (desktop). Your data never leaves your machine — everything runs locally in the page.</p>
+  </section>
+</main>
+<footer>
+  <p><a href="https://github.com/shunichi19990314-oss/serial-plotter">serial-plotter on GitHub</a> · MIT License</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
